@@ -6,6 +6,7 @@
 #define LOG_NDEBUG 0
 #define LOG_TAG "AHAL_Service_QTI"
 
+#include <functional>
 #include "ConfigManager.h"
 #include <log/log.h>
 #include <tinyxml2.h>
