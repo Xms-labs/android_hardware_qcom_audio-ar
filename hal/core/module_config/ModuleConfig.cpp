@@ -21,6 +21,7 @@
  */
 
 #define LOG_TAG "AHAL_ModuleConfig_QTI"
+#include <algorithm>
 #include <aidl/android/media/audio/common/AudioChannelLayout.h>
 #include <aidl/android/media/audio/common/AudioDeviceType.h>
 #include <aidl/android/media/audio/common/AudioFormatDescription.h>
