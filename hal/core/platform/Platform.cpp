@@ -21,6 +21,8 @@
 #include <cutils/properties.h>
 #include <dlfcn.h>
 #include <extensions/AudioExtension.h>
+#include <memory>
+#include <string_view>
 #include <unistd.h>
 #define LC3_SWB_CODEC_CONFIG_INDEX 4
 #define LC3_BROADCAST_TRANSIT_MODE 1
@@ -857,6 +859,17 @@ bool Platform::setVendorParameters(
         bool in_async) {
     std::string kvpairs = getkvPairsForVendorParameter(in_parameters);
     if (!kvpairs.empty()) {
+        std::unique_ptr<str_parms, decltype(&str_parms_destroy)> parms(
+                str_parms_create_str(kvpairs.c_str()), &str_parms_destroy);
+        if (parms) {
+            char value[32]{};
+            if (str_parms_get_str(parms.get(), "adsp_dolby_bypass", value, sizeof(value)) >= 0) {
+                const std::string_view val(value);
+                uint32_t bypass = (val == "1" || val == "true") ? 1u : 0u;
+                LOG(INFO) << __func__ << ": adsp_dolby_bypass=" << bypass;
+                pal_set_param(PAL_PARAM_ID_ADSP_DOLBY_BYPASS, &bypass, sizeof(bypass));
+            }
+        }
         setBluetoothParameters(kvpairs.c_str());
     }
     return true;
